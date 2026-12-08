@@ -329,6 +329,8 @@ class BarraNavegacionFlotante extends StatelessWidget {
   static const _items = [
     (Icons.home_outlined, Icons.home_rounded, 'Inicio'),
     (Icons.auto_stories_outlined, Icons.auto_stories_rounded, 'Biblioteca'),
+    (Icons.shelves, Icons.shelves, 'Mi estante'),
+    (Icons.headphones_outlined, Icons.headphones_rounded, 'Escuchar'),
     (Icons.calendar_month_outlined, Icons.calendar_month_rounded, 'Calendario'),
     (Icons.person_outline_rounded, Icons.person_rounded, 'Perfil'),
   ];
@@ -342,7 +344,7 @@ class BarraNavegacionFlotante extends StatelessWidget {
     final activoFg = oscuro ? AppColors.fondoOscuro : AppColors.oliva;
 
     return SafeArea(
-      minimum: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+      minimum: const EdgeInsets.fromLTRB(14, 0, 14, 14),
       child: Container(
         height: 68,
         padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -372,7 +374,7 @@ class BarraNavegacionFlotante extends StatelessWidget {
                     duration: const Duration(milliseconds: 280),
                     curve: Curves.easeOutCubic,
                     height: 46,
-                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    padding: EdgeInsets.symmetric(horizontal: activo ? 10 : 4),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
                       color: activo ? activoBg : Colors.transparent,
@@ -438,15 +440,20 @@ void mostrarMensajeEn(ScaffoldMessengerState messenger, String texto,
 
 /// Pantalla de error de conexión con botón para reintentar.
 class ErrorConexion extends StatelessWidget {
+  final String titulo;
   final String mensaje;
   final VoidCallback onReintentar;
-  const ErrorConexion({super.key, required this.mensaje, required this.onReintentar});
+  const ErrorConexion(
+      {super.key,
+      required this.mensaje,
+      required this.onReintentar,
+      this.titulo = 'Sin conexión con la biblioteca'});
 
   @override
   Widget build(BuildContext context) {
     return EstadoVacio(
       icono: Icons.cloud_off_rounded,
-      titulo: 'Sin conexión con la biblioteca',
+      titulo: titulo,
       mensaje: mensaje,
       accion: FilledButton.icon(
         onPressed: onReintentar,

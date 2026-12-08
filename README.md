@@ -12,6 +12,8 @@ Administra una biblioteca personal de libros con un **CRUD completo sobre una AP
 - **Eliminar** un libro con confirmación.
 - Calendario con recordatorios de lectura y notificaciones locales.
 - Estadísticas de lectura (meta anual, libros por estado y por género).
+- **Mi estante:** los libros como lomos sobre repisas de madera, con el color de su portada, agrupados por estado, género o calificación.
+- **Escuchar:** audiolibros gratuitos de LibriVox con búsqueda, filtro en español y reproductor por capítulos.
 - Modo claro y modo oscuro.
 - Si la API está vacía, la app sube 12 libros de ejemplo (una sola vez por instalación).
 - Indicadores de carga, avisos de error de conexión con opción de reintentar y mensajes de confirmación.
@@ -109,6 +111,14 @@ Para ver los datos, abre la URL del recurso en el navegador.
 - `lib/services/libro_repository.dart`: lista en memoria, filtros, estadísticas y libros de ejemplo.
 - `lib/models/libro.dart`: modelo y conversión a/desde JSON.
 
+## Audiolibros (LibriVox)
+
+Se usa `https://librivox.org/api/feed/audiobooks` desde `lib/services/librivox_service.dart`.
+
+- La búsqueda es por el comienzo del título.
+- La API no filtra por idioma: con «Solo en español» la app revisa el catálogo por tramos, por eso puede tardar.
+- El audio se detiene al salir del reproductor.
+
 ## Pruebas
 
 ```
@@ -123,6 +133,7 @@ Las pruebas de la API usan un cliente HTTP simulado y no modifican los datos rea
 - API REST de MockAPI con `http`
 - `cached_network_image` (portadas), `google_fonts` (tipografías) y `table_calendar` (calendario)
 - `flutter_local_notifications` y `timezone` (recordatorios)
+- `palette_generator` (color de los lomos) y `just_audio` (reproductor)
 - `shared_preferences` (modo oscuro, meta anual y marca de la precarga)
 
 El detalle completo de versiones está en `pubspec.yaml`.
